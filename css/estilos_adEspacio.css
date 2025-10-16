@@ -1,0 +1,56 @@
+  /* PARA QUE CUANDO SE REDUCE EL MENU SE ADEPTE Y OCUPE EL ESPACIO QUE QUEDO
+  /* Reduce el espacio superior del contenido debajo del topbar */
+  .body-wrapper > .container-fluid { padding-top: 8px !important; }
+
+  /* Encabezado compacto */
+  .content-header {
+    padding: 6px 0 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .content-header .subtitle {
+    margin-top: 2px;
+    font-size: .9rem;
+  }
+
+  /* Cards de métrica (compactas) */
+  .card-stat .card-body { padding: 14px 16px; }
+  .stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .trend-up   { color: var(--bs-success); }
+  .trend-down { color: var(--bs-danger); }
+
+  /* En pantallas pequeñas, mantén separación justa */
+  @media (max-width: 575.98px){
+    .card-stat { margin-bottom: .35rem; }
+  }
+
+  /* =========================
+   Modal ancho adaptativo
+   ========================= */
+/* Base: ocupa hasta 90vw pero tope 640px (mejor en laptops pequeñas) */
+.modal.modal-wide{ --bs-modal-width: min(90vw, 640px); }
+
+/* >= 992px (lg): crece a 760px o 80vw, lo que sea menor */
+@media (min-width: 992px){
+  .modal.modal-wide{ --bs-modal-width: min(80vw, 760px); }
+}
+
+/* >= 1200px (xl): 900px o 70vw */
+@media (min-width: 1200px){
+  .modal.modal-wide{ --bs-modal-width: min(70vw, 900px); }
+}
+
+/* >= 1400px (xxl): 1040px o 60vw */
+@media (min-width: 1400px){
+  .modal.modal-wide{ --bs-modal-width: min(60vw, 1040px); }
+}
+
+/* Opcional: reduce padding del body en pantallas muy chicas */
+@media (max-width: 420px){
+  .modal.modal-wide .modal-body{ padding: 12px; }
+}

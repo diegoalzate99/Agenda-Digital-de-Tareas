@@ -1,0 +1,191 @@
+RewriteEngine On
+RewriteBase /AgendaDigital/
+
+
+# Agregar / al final si no lo tiene
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteRule ^(.*)$ /AgendaDigital/$1/ [L,R=301]
+    
+#-------------------------------------------------
+
+#bloquear el acceso a carpetas
+Options All -Indexes
+
+# Página de error 404
+#ErrorDocument 404 /kabod/404.php
+
+#-------------------------------------------------
+
+# tienda
+RewriteRule ^tienda/?$ index.php [L]
+
+# Principal
+RewriteRule ^principal/?$ views_admin/home.php [L]
+
+# Factura
+RewriteRule ^factura/([0-9]+)/?$ views_admin/factura_ticket.php?id=$1 [L]
+
+# cupon
+RewriteRule ^cupon_ticket/([0-9]+)/?$ views_admin/cupon_ticket.php?id=$1 [L]
+
+#-------------------------------------------------
+
+#clientes
+RewriteRule ^clientes/?$ views_admin/clientes.php [L]
+
+#Cliente detalle
+RewriteRule ^cliente-detalle/([0-9]+)/?$ views_admin/cliente_detalle.php?id=$1 [L]
+
+#-------------------------------------------------
+
+#-------------------------------------------------
+
+#Balance de caja y listado
+RewriteRule ^caja/?$ views_admin/caja_turnos.php [L]
+
+#venta x caja
+RewriteRule ^ventas-caja/([0-9]+)/?$ views_admin/ventas_caja.php?turno_id=$1 [L]
+#-------------------------------------------------
+
+#categoria
+RewriteRule ^categorias/?$ views_admin/categorias.php [L]
+#-------------------------------------------------
+
+#devoluciones
+RewriteRule ^devoluciones/?$ views_admin/devoluciones.php [L]
+#-------------------------------------------------
+
+#entradas_nueva
+RewriteRule ^entrada-nueva/?$ views_admin/entrada_nueva.php [L]
+
+#entradas_listado
+RewriteRule ^entradas-listado/?$ views_admin/entradas_listado.php [L]
+
+#entra_ver
+RewriteRule ^entrada-ver/([0-9]+)/?$ views_admin/entrada_ver.php?id=$1 [L]
+
+#entra_editar
+RewriteRule ^entrada-editar/([0-9]+)/?$ views_admin/entrada_editar.php?id=$1 [L]
+#-------------------------------------------------
+
+#equipos
+RewriteRule ^equipos/?$ views_admin/equipos.php [L]
+
+#-------------------------------------------------
+
+#marcas
+RewriteRule ^marcas/?$ views_admin/marcas.php [L]
+
+#-------------------------------------------------
+
+#empleados
+RewriteRule ^empleados/?$ views_admin/empleados.php [L]
+
+#------------------------------------------------
+
+#metodos de pago
+RewriteRule ^metodos-pagos/?$ views_admin/metodos_pago.php [L]
+
+#------------------------------------------------
+
+#movimiento de inventario
+RewriteRule ^movimiento-inventario/?$ views_admin/movimientos_inventario.php [L]
+
+#------------------------------------------------
+
+#producto nuevo
+RewriteRule ^producto-nuevo/?$ views_admin/productos_nuevo.php [L]
+
+#producto listado
+RewriteRule ^producto-listado/?$ views_admin/productos_listado.php [L]
+
+#producto stock
+RewriteRule ^producto-stock/?$ views_admin/productos_stock.php [L]
+
+#------------------------------------------------
+
+#promociones
+RewriteRule ^promociones/?$ views_admin/promociones.php [L]
+
+#------------------------------------------------
+
+#proveedores
+RewriteRule ^proveedores/?$ views_admin/proveedores.php [L]
+
+#------------------------------------------------
+
+#publicidad
+RewriteRule ^publicidad/?$ views_admin/publicidad.php [L]
+
+#------------------------------------------------
+
+#subcategoria
+RewriteRule ^subcategorias/?$ views_admin/subcategorias.php [L]
+
+#------------------------------------------------
+
+#tallas
+RewriteRule ^tallas/?$ views_admin/tallas.php [L]
+
+#------------------------------------------------
+
+#neuva venta
+RewriteRule ^venta-nueva/?$ views_admin/venta_pos.php [L]
+
+#------------------------------------------------
+
+#listado venta
+RewriteRule ^venta-listado/?$ views_admin/ventas_pedidos.php [L]
+
+#------------------------------------------------
+
+#listado envios
+RewriteRule ^pedidos-enviar/?$ views_admin/pedidos_envio.php [L]
+
+#------------------------------------------------
+
+#cupones
+RewriteRule ^cupones/?$ views_admin/cupones.php [L]
+
+#------------------------------------------------
+
+#recordatorio
+RewriteRule ^recordatorios/?$ views_admin/recordatorios.php [L]
+
+#------------------------------------------------
+
+#gastos
+RewriteRule ^gastos/?$ views_admin/gastos.php [L]
+
+#------------------------------------------------
+
+#mi-perfil
+RewriteRule ^mi-perfil/?$ views_admin/mi_perfil.php [L]
+
+
+#mi-negocio
+RewriteRule ^mi-negocio/?$ views_admin/negocio.php [L]
+
+#------------------------------------------------
+
+#reportes
+RewriteRule ^reportes/?$ views_admin/reportes_ventas.php [L]
+#-----------------------------------------------------------------------------
+
+#startes
+RewriteRule ^starter-movil/?$ views_admin/starter-movil.php [L]
+
+RewriteRule ^starter/?$ views_admin/starter.php [L]
+#------------------------------------------------
+
+#login
+RewriteRule ^login/?$ login.php [L]
+
+#------------------------------------------------
+
+#Usuarios
+RewriteRule ^usuarios/?$ views_admin/usuarios.php [L]
+
+#------------------------------------------------
+

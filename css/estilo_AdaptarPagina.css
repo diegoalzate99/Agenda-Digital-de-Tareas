@@ -1,0 +1,19 @@
+  /* PARA QUE LA PAGINA EN PANTALLA GRANDE OCUPE TODO EL ESPACIO POSIBLE
+   */
+  /* Que el contenedor principal NO tenga max-width en desktop */
+.page-wrapper .body-wrapper > .container-fluid {
+  max-width: 100% !important;   /* rompe el tope que trae el template */
+  padding-left: 24px;           /* ajusta si quieres más/menos borde */
+  padding-right: 24px;
+}
+
+/* Asegura que la card pueda ocupar todo el ancho disponible */
+.page-wrapper .card.w-100 {
+  max-width: 100% !important;
+}
+
+/* Gutter un poco más compacto en muy grandes para que rinda mejor */
+@media (min-width: 1400px){
+  .g-compact { --bs-gutter-x: 1.25rem; --bs-gutter-y: 1rem; }
+}
+

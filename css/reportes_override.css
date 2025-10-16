@@ -1,0 +1,19 @@
+/* Para frameworks que agregan !important en hover */
+.reports-page table tbody tr {
+  transition: none !important;
+}
+
+/* Ajuste de contraste en celdas cuando están seleccionadas por el navegador (sin hover) */
+.reports-page table td, 
+.reports-page table th {
+  background-clip: padding-box;
+}
+
+/* Sin efecto hover en tablas de la página de reportes */
+.reports-page .table-hover tbody tr:hover,
+.reports-page table.table tbody tr:hover,
+.reports-page .table tbody tr:hover {
+  background-color: transparent !important;
+  --bs-table-accent-bg: transparent !important;
+  color: inherit !important;
+}

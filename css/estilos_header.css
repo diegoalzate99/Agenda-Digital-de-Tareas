@@ -1,0 +1,155 @@
+/* ============================================================
+   LAYOUT BÁSICO: TOPBAR FIJA + SIDEBAR FIJO/COLAPSABLE
+   ============================================================ */
+
+/* ===== CONTROL ÚNICO DEL LOGO (pegar al final de TODOS los CSS) ===== */
+:root{
+  --logo-h: 60px;              /* ← ajusta aquí: 70, 80, 90, 110, etc. */
+  --header-pad-y: 8px;          /* padding vertical del header */
+  --header-height: calc(var(--logo-h) + var(--header-pad-y) * 2);
+}
+
+/* Altura real del header y padding del contenido */
+.topbar{ height: var(--header-height) !important; }
+.topbar .navbar{
+  height: 100% !important;
+  align-items: center !important;
+  padding-top: var(--header-pad-y) !important;
+  padding-bottom: var(--header-pad-y) !important;
+}
+#main-wrapper .body-wrapper{ padding-top: var(--header-height) !important; }
+
+/* Tamaño del logo — más específico y con !important para ganar a todo */
+.topbar .navbar-brand .header-logo{
+  max-height: var(--logo-h) !important;
+  height: auto !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Línea inferior del header para que NO se “rompa” por el logo centrado */
+.topbar::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height:1px; background: rgba(0,0,0,.06);
+  z-index: 3;
+}
+
+
+/* ===================== Topbar ===================== */
+.topbar{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-height);
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+  z-index: 2000; /* por encima del contenido y sidebar */
+}
+
+/* Línea inferior por encima del logo (evita “corte” visual) */
+.topbar::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height:1px;
+  background: rgba(0,0,0,.06);
+  z-index: 3; /* mayor que el z-index del logo (2) para que la línea no se “rompa” */
+}
+
+.topbar .navbar{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-pad-y);
+  padding-bottom: var(--header-pad-y);
+}
+
+/* Menú desplegable del usuario por encima de todo */
+.topbar .dropdown-menu{ z-index: 3000; }
+
+/* Botón pequeño + logo */
+#sidebarTogglePersist{ padding: 4px 6px; }
+#sidebarTogglePersist i{ font-size: 18px; }
+
+/* Tamaño del logo controlado por variable */
+.header-logo{
+  max-height: var(--logo-h);
+  height: auto;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ===================== Sidebar ===================== */
+.left-sidebar{
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  width: var(--sidebar-width) !important;
+  z-index: 1030;
+  transition: width .2s ease;
+}
+#main-wrapper.sidebar-collapsed .left-sidebar{
+  width: var(--sidebar-width-collapsed) !important;
+}
+
+/* ===================== Contenido ===================== */
+#main-wrapper .body-wrapper{
+  padding-top: var(--header-height);
+  margin-left: var(--sidebar-width) !important;
+  transition: margin-left .2s ease, padding-top .2s ease;
+}
+#main-wrapper.sidebar-collapsed .body-wrapper{
+  margin-left: var(--sidebar-width-collapsed) !important;
+}
+
+/* ===================== Texto/íconos del menú ===================== */
+.sidebar-item > a{
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.sidebar-item > a i.mdi{
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Ocultar textos al colapsar */
+#main-wrapper.sidebar-collapsed .hide-menu{
+  opacity: 0; visibility: hidden;
+  width: 0; height: 0; overflow: hidden;
+}
+#main-wrapper.sidebar-collapsed .sidebar-item > a{ justify-content: center; }
+#main-wrapper.sidebar-collapsed .sidebar-item > a span:last-child{ display: none; }
+
+/* ===================== Hover-expand (solo PC) ===================== */
+@media (min-width:1200px){
+  #main-wrapper.sidebar-collapsed .left-sidebar:hover{
+    width: var(--sidebar-width) !important;
+  }
+  #main-wrapper.sidebar-collapsed .left-sidebar:hover .sidebar-item > a{
+    justify-content: flex-start;
+  }
+  #main-wrapper.sidebar-collapsed .left-sidebar:hover .sidebar-item > a span:last-child{
+    display: inline-block;
+  }
+  #main-wrapper.sidebar-collapsed .left-sidebar:hover .hide-menu{
+    opacity: 1; visibility: visible;
+    width: auto; height: auto; overflow: visible;
+  }
+}
+
+/* ===================== Tablet / Móvil ===================== */
+@media (max-width:1199.98px){
+  /* sin margen de sidebar en pantallas pequeñas */
+  #main-wrapper .body-wrapper{ margin-left: 0 !important; }
+
+  /* (opcional) compensar safe area */
+  /* .topbar{
+    padding-top: var(--safe-top);
+    height: calc(var(--header-height) + var(--safe-top));
+  }
+  #main-wrapper .body-wrapper{
+    padding-top: calc(var(--header-height) + var(--safe-top));
+  } */
+}
