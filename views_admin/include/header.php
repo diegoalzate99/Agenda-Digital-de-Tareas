@@ -72,7 +72,7 @@
                   <i class="mdi mdi-account-circle-outline fs-6" aria-hidden="true"></i>
                   <p class="mb-0 fs-3">Mi perfil</p>
                 </a>
-                <a href="/AgendaDigital/logout" class="btn btn-warning mx-3 mt-2 d-block" aria-label="Cerrar sesión">
+                <a href="/AgendaDigital/ajax/auth/logout.php" class="btn btn-warning mx-3 mt-2 d-block" aria-label="Cerrar sesión">
                   Cerrar sesión
                 </a>
               </div>

@@ -180,12 +180,20 @@ RewriteRule ^starter/?$ views_admin/starter.php [L]
 #------------------------------------------------
 
 #login
-RewriteRule ^login/?$ login.php [L]
+RewriteRule ^login/?$ index.php [L]
+
+#registro
+RewriteRule ^registrarme/?$ registro.php [L]
 
 #------------------------------------------------
 
 #Usuarios
 RewriteRule ^usuarios/?$ views_admin/usuarios.php [L]
+
+#------------------------------------------------
+
+#materias
+RewriteRule ^materias/?$ views_admin/materias.php [L]
 
 #------------------------------------------------
 

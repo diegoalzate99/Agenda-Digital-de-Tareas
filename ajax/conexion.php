@@ -3,8 +3,8 @@
 date_default_timezone_set('America/Bogota');
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASSWORD', 'passOffEngineDb');
-define('DB_NAME', 'nameDb');
+define('DB_PASSWORD', '123456789');
+define('DB_NAME', 'db_agenda');
 
 // Conexión a la base de datos
 $conexion = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
