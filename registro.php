@@ -11,30 +11,55 @@ if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_byt
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
 <style>
+:root{
+  --brand:#7A3FFF; /* morado principal */
+}
+
+/* Fondo general con degradado */
 body{
-  background:#f3f5f8;
+  background: linear-gradient(120deg, #d6c7ff 0%, #ffffff 80%);
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:24px;
 }
+
+/* Tarjeta principal */
 .form-shell{
   width:min(460px,100%);
   background:#fff;
   padding:40px;
-  border-radius:16px;
+  border-radius:22px;
   box-shadow:0 24px 70px rgba(16,24,40,.10);
+  position:relative;
+  z-index:1;
 }
-h1{font-weight:800;font-size:28px;}
-.form-control{height:44px;border-radius:10px;}
+
+h1{
+  font-weight:800;
+  font-size:28px;
+  color:#2b2b2b;
+}
+.text-muted{ color:#667085!important; }
+.form-control{ height:44px; border-radius:12px; }
+
+/* Botón principal */
 .btn-brand{
-  background:linear-gradient(90deg,#5a67f6,#6b5ff7);
-  color:#fff;border:0;border-radius:10px;font-weight:700;
+  background: linear-gradient(90deg, #7A3FFF 0%, #9C6BFF 100%);
+  color:#fff!important;
+  border:0;
+  border-radius:12px;
+  font-weight:700;
+  height:44px;
+  box-shadow:0 10px 20px rgba(122,63,255,.25);
 }
-.btn-brand:hover{filter:brightness(.97);}
-.hidden{display:none!important;}
-/* --- botón de ojo dentro del input --- */
+.btn-brand:hover{
+  filter:brightness(.97);
+  box-shadow:0 12px 24px rgba(122,63,255,.35);
+}
+
+/* Campo de contraseña con botón de ojo */
 .field{ position:relative; }
 .toggle-pass{
   position:absolute;
@@ -48,13 +73,16 @@ h1{font-weight:800;font-size:28px;}
   padding:4px;
 }
 .toggle-pass:hover{ color:#333; }
+
+.hidden{display:none!important;}
+.alert{border-radius:12px;padding:.6rem .9rem;}
 </style>
 </head>
 <body>
 
 <div class="form-shell">
   <h1>Crear cuenta</h1>
-  <p class="text-muted">Regístrate para comenzar a usar Agenda Digital.</p>
+  <p class="text-muted mb-4">Regístrate para comenzar a usar Agenda Digital.</p>
   <div id="msg" class="alert hidden"></div>
 
   <!-- Paso 1 -->
@@ -81,7 +109,7 @@ h1{font-weight:800;font-size:28px;}
 
     <button class="btn btn-brand w-100" id="btnRegister" type="submit">Registrarme</button>
     <div class="text-center mt-3 small">
-      ¿Ya tienes cuenta? <a href="/AgendaDigital/">Inicia sesión</a>
+      ¿Ya tienes cuenta? <a href="/AgendaDigital/" class="link">Inicia sesión</a>
     </div>
   </form>
 

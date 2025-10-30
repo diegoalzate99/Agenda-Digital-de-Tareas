@@ -13,57 +13,106 @@ if (!empty($_SESSION['usuario_id'])) { header('Location: /AgendaDigital/principa
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
 <style>
 :root{
-  --brand:#5f6ef7;
-  --hero-url: url('/AgendaDigital/img/tasks.jpg'); /* Cambia esta imagen */
+  --brand:#7A3FFF; /* morado principal */
+  --hero-url: url('/AgendaDigital/img/tasks.jpg'); /* tu imagen */
   --radius: 22px;
 }
-body{ background:#f3f5f8; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-.auth-shell{
-  width:min(1140px,100%); min-height:640px; background:#fff; border-radius:var(--radius);
-  box-shadow:0 24px 70px rgba(16,24,40,.10); overflow:hidden; display:grid; grid-template-columns: 1.2fr 1fr;
+
+body{
+  background:#f3f5f8;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
 }
 
-/* Panel derecho */
+.auth-shell{
+  width:min(1140px,100%);
+  min-height:640px;
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:0 24px 70px rgba(16,24,40,.10);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+
+/* PANEL DERECHO */
 .auth-hero{
   position:relative;
-  background:
-    radial-gradient(1200px 700px at 20% 20%, #4158d02b 0%, transparent 60%),
-    radial-gradient(1000px 500px at 80% 80%, #c850c02b 0%, transparent 60%),
-    linear-gradient(120deg, #3f5efb 0%, #8f94fb 60%, #3f5efb 100%);
-  display:flex; align-items:flex-end; justify-content:flex-end; padding:40px;
+  background: linear-gradient(120deg, #d6c7ff 0%, #ffffff 70%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:40px;
 }
 .auth-hero::after{
-  content:""; position:absolute; inset:0; background-image:var(--hero-url);
-  background-size:cover; background-position:center; opacity:.35; mix-blend-mode:soft-light; z-index:0;
-}
-.auth-hero::before{
-  content:""; position:absolute; inset:0;
-  background: linear-gradient(135deg, rgba(15,23,42,.65), rgba(15,23,42,.35));
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--hero-url);
+  background-size:cover;
+  background-position:center;
+  opacity:.25;
+  mix-blend-mode:soft-light;
   z-index:0;
 }
-.hero-content{ position:relative; z-index:1; color:#fff; max-width:520px; text-align:right; }
-.hero-title{ font-size: clamp(26px, 3.2vw, 44px); font-weight:800; line-height:1.12; text-shadow:0 2px 18px rgba(0,0,0,.35); }
-.auth-hero .muted{ color:rgba(255,255,255,.9); }
+.hero-content{
+  position:relative;
+  z-index:1;
+  color:#3d3d3d;
+  max-width:520px;
+  text-align:right;
+}
+.hero-title{
+  font-size:clamp(26px, 3.2vw, 44px);
+  font-weight:800;
+  line-height:1.12;
+}
 
-/* Formulario */
-.auth-form{ padding:40px 38px; display:flex; align-items:center; justify-content:center; }
+/* FORMULARIO */
+.auth-form{
+  padding:40px 38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 .card-login{ width:min(460px,100%); }
-.card-login h1{ font-size:28px; font-weight:800; margin-bottom:6px; }
+.card-login h1{
+  font-size:28px;
+  font-weight:800;
+  margin-bottom:6px;
+}
 .muted{ color:#667085; }
 .form-control{ height:44px; border-radius:12px; }
 
-/* Botones */
+/* BOTÓN MORADO */
 .btn-brand{
-  background: linear-gradient(90deg, #5a67f6 0%, #6b5ff7 100%);
-  border:0; color:#fff !important;
-  height:44px; border-radius:12px; font-weight:700;
-  box-shadow:0 10px 20px rgba(94,106,245,.25);
+  background: linear-gradient(90deg, #7A3FFF 0%, #9C6BFF 100%);
+  border:0;
+  color:#fff !important;
+  height:44px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow:0 10px 20px rgba(122,63,255,.25);
 }
-.btn-brand:hover{ filter:brightness(.97); box-shadow:0 12px 24px rgba(94,106,245,.28); }
+.btn-brand:hover{
+  filter:brightness(.97);
+  box-shadow:0 12px 24px rgba(122,63,255,.35);
+}
 
-/* Ojo contraseña */
+/* OJO CONTRASEÑA */
 .field{ position:relative; }
-.field .toggle-pass{ position:absolute; right:10px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#98a2b3; }
+.field .toggle-pass{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:#98a2b3;
+}
 
 .alert{ border-radius:12px; padding:.6rem .9rem; }
 .hidden{ display:none !important; }
@@ -73,6 +122,7 @@ body{ background:#f3f5f8; min-height:100vh; display:flex; align-items:center; ju
   .auth-hero{ display:none; }
   body{ padding:16px; }
 }
+
 </style>
 </head>
 <body>
@@ -94,7 +144,7 @@ body{ background:#f3f5f8; min-height:100vh; display:flex; align-items:center; ju
         <div class="mb-2">
           <div class="d-flex justify-content-between align-items-center">
             <label class="form-label mb-1">Contraseña</label>
-            <a href="/recuperar/" class="small link">¿Olvidaste tu contraseña?</a>
+            <a href="/AgendaDigital/restablecerClave/" class="small link">¿Olvidaste tu contraseña?</a>
           </div>
           <div class="field">
             <input type="password" name="password" id="pass" class="form-control" placeholder="••••••••" required>

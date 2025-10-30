@@ -53,42 +53,14 @@ $base = '/AgendaDigital';
 
       <!-- Gestión de Tareas -->
       <li class="nav-small-cap"><span class="hide-menu">Gestión de Tareas</span></li>
-
-      <li class="sidebar-item">
-        <a class="<?= link_collapse_classes($isTareasOpen) ?>"
-           href="#submenu-tareas"
-           data-bs-toggle="collapse"
-           role="button"
-           aria-expanded="<?= aria_expanded($isTareasOpen) ?>"
-           aria-controls="submenu-tareas"
-           title="Tareas">
-          <span class="d-inline-flex align-items-center gap-2">
-            <i class="mdi mdi-clipboard-text-outline"></i>
-            <span class="hide-menu">Tareas</span>
-          </span>
-          <i class="mdi mdi-chevron-down menu-arrow ms-auto"></i>
+      
+      <li class="sidebar-item <?= (strpos($_SERVER['REQUEST_URI'],'/calendario/')!==false) ? 'active' : '' ?>">
+        <a class="sidebar-link" href="<?= $base ?>/tareas/">
+          <i class="mdi mdi-clipboard-text-outline"></i>
+          <span class="hide-menu">Tareas</span>
         </a>
-        <ul id="submenu-tareas" class="<?= submenu_classes($isTareasOpen) ?>">
-          <li class="sidebar-item">
-            <a href="<?= $base ?>/tareas/lista-tareas.php" class="sidebar-link">
-              <i class="mdi mdi-format-list-bulleted"></i>
-              <span class="hide-menu">Lista de Tareas</span>
-            </a>
-          </li>
-          <li class="sidebar-item">
-            <a href="<?= $base ?>/tareas/nueva-tarea.php" class="sidebar-link">
-              <i class="mdi mdi-plus-circle-outline"></i>
-              <span class="hide-menu">Nueva Tarea</span>
-            </a>
-          </li>
-          <li class="sidebar-item">
-            <a href="<?= $base ?>/tareas/detalle-tarea.php" class="sidebar-link">
-              <i class="mdi mdi-file-document-outline"></i>
-              <span class="hide-menu">Detalle de Tarea</span>
-            </a>
-          </li>
-        </ul>
       </li>
+
 
       <!-- Calendario -->
       <li class="sidebar-item <?= (strpos($_SERVER['REQUEST_URI'],'/calendario/')!==false) ? 'active' : '' ?>">
@@ -101,35 +73,14 @@ $base = '/AgendaDigital';
       <!-- Organización -->
       <li class="nav-small-cap"><span class="hide-menu">Organización</span></li>
 
-      <li class="sidebar-item">
-        <a class="<?= link_collapse_classes($isMateriasOpen) ?>"
-           href="#submenu-materias"
-           data-bs-toggle="collapse"
-           role="button"
-           aria-expanded="<?= aria_expanded($isMateriasOpen) ?>"
-           aria-controls="submenu-materias"
-           title="Materias">
-          <span class="d-inline-flex align-items-center gap-2">
-            <i class="mdi mdi-book-open-outline"></i>
-            <span class="hide-menu">Materias</span>
-          </span>
-          <i class="mdi mdi-chevron-down menu-arrow ms-auto"></i>
+      <!-- Calendario -->
+      <li class="sidebar-item <?= (strpos($_SERVER['REQUEST_URI'],'/calendario/')!==false) ? 'active' : '' ?>">
+        <a class="sidebar-link" href="<?= $base ?>/materias/">
+          <i class="mdi mdi-book-open-outline"></i>
+          <span class="hide-menu">Materias</span>
         </a>
-        <ul id="submenu-materias" class="<?= submenu_classes($isMateriasOpen) ?>">
-          <li class="sidebar-item">
-            <a href="<?= $base ?>/materias/index.php" class="sidebar-link">
-              <i class="mdi mdi-book-variant-multiple"></i>
-              <span class="hide-menu">Todas las Materias</span>
-            </a>
-          </li>
-          <li class="sidebar-item">
-            <a href="<?= $base ?>/materias/nueva-materia.php" class="sidebar-link">
-              <i class="mdi mdi-plus-box-outline"></i>
-              <span class="hide-menu">Nueva Materia</span>
-            </a>
-          </li>
-        </ul>
       </li>
+
 
       <li class="sidebar-item <?= (strpos($_SERVER['REQUEST_URI'],'/etiquetas/')!==false) ? 'active' : '' ?>">
         <a class="sidebar-link" href="<?= $base ?>/etiquetas/index.php">

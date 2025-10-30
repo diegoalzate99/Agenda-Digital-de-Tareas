@@ -185,6 +185,9 @@ RewriteRule ^login/?$ index.php [L]
 #registro
 RewriteRule ^registrarme/?$ registro.php [L]
 
+#registro
+RewriteRule ^restablecerClave/?$ restablecer.php [L]
+
 #------------------------------------------------
 
 #Usuarios
@@ -197,3 +200,7 @@ RewriteRule ^materias/?$ views_admin/materias.php [L]
 
 #------------------------------------------------
 
+#perfil
+RewriteRule ^miPerfil/?$ views_admin/perfil.php [L]
+
+#------------------------------------------------

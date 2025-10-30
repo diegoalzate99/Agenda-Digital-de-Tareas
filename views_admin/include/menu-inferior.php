@@ -88,9 +88,8 @@ function tabItem($href, $iconMdi, $label, $matches = null){
     ]);
 
     /* 4) Materias */
-    tabItem('/AgendaDigital/materias/index.php', 'mdi mdi-book-open-outline', 'Materias', [
+    tabItem('/AgendaDigital/materias/', 'mdi mdi-book-open-outline', 'Materias', [
       '/AgendaDigital/materias','/AgendaDigital/materias/',
-      '/AgendaDigital/materias/index.php',
       '/AgendaDigital/materias/nueva-materia.php',
       'materias','nueva-materia'
     ]);
